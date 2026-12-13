@@ -123,10 +123,6 @@ html[lang="ar"] .hero__sub{font-size:clamp(18px,1.4vw,20px)}
 .arch--hero{width:min(100%,460px);height:100%}
 
 .arch--mini{position:absolute;width:clamp(110px,11vw,170px);aspect-ratio:3/4.4;inset-inline-start:0;bottom:6%;border:6px solid var(--bg);border-radius:999px 999px 14px 14px;box-shadow:0 30px 60px -30px rgba(42,30,27,.45)}
-.ring{position:absolute;width:clamp(110px,10vw,150px);aspect-ratio:1;inset-inline-start:6%;top:4%;color:var(--ink);display:grid;place-items:center}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ring text{font-family:"Manrope",sans-serif;font-size:13.4px;font-weight:600;letter-spacing:.2em;fill:currentColor}
-.ring__star{color:var(--accent);font-size:22px}
 .hero__badge{position:absolute;inset-inline-end:0;top:14%;padding:18px 22px;border-radius:20px;background:rgba(251,248,244,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 24px 50px -28px rgba(42,30,27,.5);text-align:start}
 .badge__stars{color:var(--accent);letter-spacing:3px;font-size:12px}
 .badge__num{font-family:var(--display);font-size:52px;line-height:1;margin:6px 0 4px}
@@ -146,7 +142,6 @@ html[lang="ar"] .hero__scroll{letter-spacing:0;font-size:14px}
   .hero__badge{top:auto;bottom:22px;inset-inline-end:4px;padding:12px 16px}
   .badge__num{font-size:36px}
   .hero__scroll{display:none}
-  .ring{width:96px;top:-30px;inset-inline-start:auto;inset-inline-end:-6px}
 }
 
 /* statement */
@@ -215,17 +210,20 @@ html[dir="rtl"] .services__progress i{transform-origin:right}
 .gallery__ig b{color:var(--accent);font-weight:600;direction:ltr}
 @media (max-width:899px){.cols{grid-template-columns:1fr 1fr;gap:12px}.col{gap:12px}.col--2{margin-top:10vh}.col--3{display:none}}
 
-/* lounge: pinned, arches open like doors */
-.lounge{position:relative}
-.lounge__pin{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px var(--pad) 60px;text-align:center;overflow:hidden}
+/* lounge: three aligned arches */
+.lounge{padding:clamp(110px,16vh,180px) var(--pad);text-align:center}
 .lounge__text .eyebrow{justify-content:center}
-.lounge__stage{position:relative;width:100%;height:min(56vh,560px);margin:36px 0 30px;display:flex;justify-content:center;align-items:flex-end}
-.lounge__main,.lounge__side{position:absolute;bottom:0;left:50%;height:100%;aspect-ratio:3/4.6;translate:-50% 0}
-.lounge__main{z-index:2;box-shadow:0 40px 80px -40px rgba(42,30,27,.55)}
-.lounge__side{z-index:1;height:84%}
-.lounge__p{color:var(--ink2);max-width:520px;margin:0 auto;font-size:17px}
+.lounge__row{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(14px,2vw,28px);align-items:end;max-width:1080px;margin:clamp(40px,7vh,70px) auto 40px}
+.lounge__row .arch{width:100%;margin:0}
+.lounge__a,.lounge__c{aspect-ratio:3/4.3}
+.lounge__b{aspect-ratio:3/4.3}
+.lounge__p{color:var(--ink2);max-width:540px;margin:0 auto;font-size:17px}
 html[lang="ar"] .lounge__p{font-size:19px}
-@media (max-width:899px){.lounge__stage{height:44vh}.lounge__side{height:64%}}
+@media (max-width:760px){
+  .lounge__row{grid-template-columns:1fr 1fr;gap:12px}
+  .lounge__b{grid-column:1/3;grid-row:1;aspect-ratio:4/4.4}
+  .lounge__a,.lounge__c{aspect-ratio:3/4}
+}
 
 /* reviews: one design for both languages */
 .reviews{background:var(--ink);color:var(--paper);padding:clamp(110px,16vh,180px) var(--pad);border-radius:36px 36px 0 0}
@@ -256,13 +254,13 @@ html[lang="ar"] .visit__list dt{letter-spacing:0;font-size:15px;font-weight:500}
 html[lang="ar"] .visit__list dd{font-size:18px}
 .visit__list a{border-bottom:1px solid var(--line)}
 html[lang="ar"] .visit__list a{display:inline-block}
-.arch--store{display:block;aspect-ratio:3/4.4;max-width:440px;width:100%;justify-self:center}
-.store__pin{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 18px;border-radius:999px;background:rgba(251,248,244,.92);color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 16px 30px -16px rgba(42,30,27,.5);transition:background .4s,color .4s}
-.store__pin svg{color:var(--accent);transition:color .4s}
-.arch--store:hover .store__pin{background:var(--accent);color:#fff}
-.arch--store:hover .store__pin svg{color:#fff}
+.map{position:relative;width:100%;max-width:520px;justify-self:center;aspect-ratio:4/4.6;border-radius:28px;overflow:hidden;background:var(--sand);box-shadow:0 40px 80px -40px rgba(42,30,27,.45),0 0 0 1px var(--line)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map__open{position:absolute;z-index:2;left:50%;bottom:18px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;box-shadow:0 16px 30px -14px rgba(42,30,27,.6);transition:background .4s}
+.map__open svg{color:var(--nude)}
+.map__open:hover{background:var(--accent)}
 
-@media (max-width:899px){.visit{grid-template-columns:1fr}.visit__list div{grid-template-columns:1fr;gap:4px}.arch--store{max-width:360px}}
+@media (max-width:899px){.visit{grid-template-columns:1fr}.visit__list div{grid-template-columns:1fr;gap:4px}.map{aspect-ratio:1/1}}
 
 /* final */
 .final{position:relative;overflow:hidden;padding:clamp(130px,20vh,230px) var(--pad);text-align:center;display:grid;justify-items:center;gap:48px}
@@ -316,8 +314,8 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
     <div class="hero__content">
       <p class="eyebrow hero__eyebrow"><span class="dot"></span><span data-i="hero_eyebrow"></span></p>
       <h1 class="hero__title">
-        <span class="line js-split" data-i="hero_l1">Nails,</span>
-        <span class="line line--it js-split" data-i="hero_l2">perfected</span>
+        <span class="line js-split" data-i="hero_l1">Hands that</span>
+        <span class="line line--it js-split" data-i="hero_l2">feel loved</span>
       </h1>
       <p class="hero__sub" data-i="hero_sub"></p>
       <div class="hero__ctas">
@@ -328,10 +326,6 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
     <div class="hero__media">
       <figure class="arch arch--hero"><img src="i-hero.jpg" alt="" class="par-img"></figure>
       <figure class="arch arch--mini"><img src="i-mini.jpg" alt=""></figure>
-      <div class="ring" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="ringPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#ringPath">NAILS HOUSE · MUWAILEH · SHARJAH · BOOK YOUR SET ·</textPath></text></svg>
-        <span class="ring__star">✦</span>
-      </div>
       <div class="hero__badge">
         <div class="badge__stars">★★★★★</div>
         <div class="badge__num">4.9</div>
@@ -355,7 +349,7 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
     <div class="services__head">
       <div>
         <p class="eyebrow" data-i="sv_eyebrow"></p>
-        <h2 class="h2 js-split" data-i="sv_title">The menu</h2>
+        <h2 class="h2 js-split" data-i="sv_title">Choose your moment</h2>
       </div>
       <p class="services__note" data-i="sv_note"></p>
     </div>
@@ -368,7 +362,7 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
   <section class="gallery" id="gallery" data-bg="#fbf8f4">
     <div class="gallery__head">
       <p class="eyebrow" data-i="gl_eyebrow"></p>
-      <h2 class="h2 js-split" data-i="gl_title">Our work</h2>
+      <h2 class="h2 js-split" data-i="gl_title">Fresh from our chairs</h2>
     </div>
     <div class="cols">
       <div class="col col--1"><figure class="g" data-cursor><img src="i-g1.jpg" alt="" loading="lazy"></figure><figure class="g" data-cursor><img src="i-g2.jpg" alt="" loading="lazy"></figure><figure class="g" data-cursor><img src="i-g3.jpg" alt="" loading="lazy"></figure></div>
@@ -379,25 +373,23 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
   </section>
 
   <section class="lounge" data-bg="#e8dccf">
-    <div class="lounge__pin">
-      <div class="lounge__text">
-        <p class="eyebrow" data-i="lg_eyebrow"></p>
-        <h2 class="h2 js-split" data-i="lg_title">Calm, clean and yours</h2>
-      </div>
-      <div class="lounge__stage">
-        <figure class="arch lounge__side lounge__side--a"><img src="i-staff.jpg" alt=""></figure>
-        <figure class="arch lounge__side lounge__side--b"><img src="i-wall.jpg" alt=""></figure>
-        <figure class="arch lounge__main"><img src="i-lounge.jpg" alt=""></figure>
-      </div>
-      <p class="lounge__p" data-i="lg_p"></p>
+    <div class="lounge__text">
+      <p class="eyebrow" data-i="lg_eyebrow"></p>
+      <h2 class="h2 js-split" data-i="lg_title">Your calm corner</h2>
     </div>
+    <div class="lounge__row">
+      <figure class="arch lounge__a"><img src="i-store.jpg" alt=""></figure>
+      <figure class="arch lounge__b"><img src="i-lounge.jpg" alt=""></figure>
+      <figure class="arch lounge__c"><img src="i-wall.jpg" alt=""></figure>
+    </div>
+    <p class="lounge__p" data-i="lg_p"></p>
   </section>
 
   <section class="reviews" id="reviews">
     <div class="reviews__head">
       <div>
         <p class="eyebrow" data-i="rv_eyebrow"></p>
-        <h2 class="h2 js-split" data-i="rv_title">In their words</h2>
+        <h2 class="h2 js-split" data-i="rv_title">Words that make our day</h2>
       </div>
       <div class="reviews__score"><b>4.9</b><span data-i="rv_score"></span></div>
     </div>
@@ -412,7 +404,7 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
   <section class="visit" id="visit" data-bg="#fbf8f4">
     <div class="visit__info">
       <p class="eyebrow" data-i="vs_eyebrow"></p>
-      <h2 class="h2 js-split" data-i="vs_title">Come say hi</h2>
+      <h2 class="h2 js-split" data-i="vs_title">We saved you a seat</h2>
       <dl class="visit__list">
         <div><dt data-i="vs_hours_t"></dt><dd data-i="vs_hours"></dd></div>
         <div><dt data-i="vs_addr_t"></dt><dd data-i="vs_addr"></dd></div>
@@ -421,17 +413,17 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
       </dl>
       <a class="btn btn--dark magnetic js-maps" href="#" target="_blank" rel="noopener"><span data-i="vs_dir">Get directions</span></a>
     </div>
-    <a class="arch arch--store js-maps" href="#" target="_blank" rel="noopener" data-cursor>
-      <img src="i-store.jpg" alt="Nails House shopfront" class="par-img js-par" loading="lazy">
-      <span class="store__pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg><span data-i="vs_map"></span></span>
-    </a>
+    <div class="map">
+      <iframe class="js-mapframe" title="Nails House on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a class="map__open js-maps magnetic" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg><span data-i="vs_map"></span></a>
+    </div>
   </section>
 
   <section class="final" data-bg="#f3ece4">
     <div class="trail" aria-hidden="true"></div>
     <h2 class="final__title">
-      <span class="line js-split" data-i="fn_l1">Your next set</span>
-      <span class="line line--it js-split" data-i="fn_l2">starts here</span>
+      <span class="line js-split" data-i="fn_l1">Your next favourite set</span>
+      <span class="line line--it js-split" data-i="fn_l2">is one message away</span>
     </h2>
     <a class="btn btn--accent btn--xl magnetic js-wa" href="#" target="_blank" rel="noopener"><span data-i="cta_wa">Book on WhatsApp</span></a>
   </section>
@@ -479,14 +471,14 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
       nav_services: 'Services', nav_gallery: 'Our work', nav_reviews: 'Reviews', nav_visit: 'Visit',
       book: 'Book now', cursor: 'View',
       hero_eyebrow: 'Muwaileh, Sharjah · Women only',
-      hero_l1: 'Nails,', hero_l2: 'perfected',
-      hero_sub: 'Russian technique manicures, gel and nail art with premium materials, in a calm lounge made just for you',
+      hero_l1: 'Hands that', hero_l2: 'feel loved',
+      hero_sub: 'An hour that is all yours, with Russian technique, premium gels and a team that treats every nail like art',
       cta_wa: 'Book on WhatsApp', cta_services: 'See the menu',
       hero_badge: 'on Fresha from 328 happy clients', scroll: 'Scroll',
-      st_eyebrow: 'The Nails House way',
-      st_text: 'Every set starts with a vision {1} prepped with care {2} every tool sanitised and finished with a shine {3} made to last',
+      st_eyebrow: 'The Nails House feeling',
+      st_text: 'It starts the moment you sit down {1} warm hands, sanitised tools {2} and a shine that still catches the light {3} weeks later',
       stat1: 'Fresha rating', stat2: 'Google rating', stat3: 'five star reviews on Fresha',
-      sv_eyebrow: 'Services and prices', sv_title: 'The menu', sv_note: 'Starting prices · full menu and nail art on WhatsApp',
+      sv_eyebrow: 'Services and prices', sv_title: 'Choose your moment', sv_note: 'Starting prices · send us any idea on WhatsApp and we will bring it to life',
       from: 'from', aed: 'AED',
       services: [
         ['Hygienic manicure', '60', '1h 10m'],
@@ -496,21 +488,21 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
         ['Gel pedicure', '150', '2h'],
         ['Overlay', '190', '2h 30m']
       ],
-      sv_end_t: 'Something custom?', sv_end_p: 'Send us your inspiration and we will match it', sv_end_b: 'Chat with us',
-      gl_eyebrow: 'Fresh from the chair', gl_title: 'Our work', gl_ig: 'More on Instagram',
-      lg_eyebrow: 'The lounge', lg_title: 'Calm, clean and yours',
-      lg_p: 'A bright, quiet space in Muwaileh with premium materials, sanitised tools and a polish wall in every shade you could want',
-      rv_eyebrow: 'Reviews', rv_title: 'In their words', rv_score: 'average from 328 reviews on Fresha',
+      sv_end_t: 'Saw it on Pinterest?', sv_end_p: 'Send us the photo and we will make it yours', sv_end_b: 'Send your idea',
+      gl_eyebrow: 'Real clients, real sets', gl_title: 'Fresh from our chairs', gl_ig: 'See more on Instagram',
+      lg_eyebrow: 'Step inside', lg_title: 'Your calm corner',
+      lg_p: 'Soft light, quiet music and a whole wall of colour waiting for you to pick your next favourite',
+      rv_eyebrow: 'Reviews', rv_title: 'Words that make our day', rv_score: 'average from 328 reviews on Fresha',
       r1: 'My nails last for a full month without chipping', r1b: 'Google review',
       r2: 'As a bride I was so nervous, and everything was perfect', r2b: 'Google review',
       r3: 'Always satisfied, the manicure is just incredible', r3b: 'Karima E · Fresha',
       r4: 'Very good service with professional masters', r4b: 'Siham B · Fresha',
-      vs_eyebrow: 'Visit us', vs_title: 'Come say hi',
+      vs_eyebrow: 'Find us', vs_title: 'We saved you a seat',
       vs_hours_t: 'Hours', vs_hours: 'Every day, 11am to 10pm',
       vs_addr_t: 'Address', vs_addr: 'Al Afraan Building, Shop 3, Muwaileh Commercial, Sharjah',
       vs_phone_t: 'Phone', vs_more_t: 'Good to know', vs_more: 'Women only · Parking available',
       vs_dir: 'Get directions', vs_map: 'Open in Google Maps',
-      fn_l1: 'Your next set', fn_l2: 'starts here',
+      fn_l1: 'Your next favourite set', fn_l2: 'is one message away',
       foot: '© 2026 Nails House Beauty Center',
       wa_msg: 'Hi Nails House, I would like to book an appointment'
     },
@@ -518,14 +510,14 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
       nav_services: 'الخدمات', nav_gallery: 'أعمالنا', nav_reviews: 'الآراء', nav_visit: 'زورونا',
       book: 'احجزي الآن', cursor: 'شاهدي',
       hero_eyebrow: 'مويلح، الشارقة · للسيدات فقط',
-      hero_l1: 'أظافرك', hero_l2: 'بكل إتقان',
-      hero_sub: 'مانيكير بالتقنية الروسية، جل وفن الأظافر بمواد فاخرة، في صالون هادئ صُمم لأجلك',
+      hero_l1: 'يداكِ', hero_l2: 'تستحقان الدلال',
+      hero_sub: 'ساعة كاملة لكِ وحدك، بالتقنية الروسية وجل فاخر وفريق يعامل كل ظفر كلوحة فنية',
       cta_wa: 'احجزي عبر واتساب', cta_services: 'تصفحي القائمة',
       hero_badge: 'على فريشا من 328 عميلة سعيدة', scroll: 'مرري للأسفل',
-      st_eyebrow: 'أسلوب نيلز هاوس',
-      st_text: 'كل تصميم يبدأ برؤية {1} نحضّر أظافرك بعناية {2} نعقّم كل أداة ونمنحك لمعة {3} تدوم طويلاً',
+      st_eyebrow: 'إحساس نيلز هاوس',
+      st_text: 'تبدأ الحكاية لحظة جلوسك {1} أيادٍ دافئة وأدوات معقّمة {2} ولمعة تلفت الأنظار {3} حتى بعد أسابيع',
       stat1: 'تقييم فريشا', stat2: 'تقييم Google', stat3: 'مراجعة بخمس نجوم على فريشا',
-      sv_eyebrow: 'الخدمات والأسعار', sv_title: 'قائمة الخدمات', sv_note: 'الأسعار تبدأ من · القائمة الكاملة وتصاميم الأظافر عبر واتساب',
+      sv_eyebrow: 'الخدمات والأسعار', sv_title: 'اختاري لحظتك', sv_note: 'الأسعار تبدأ من · أرسلي لنا أي فكرة عبر واتساب ونحوّلها إلى حقيقة',
       from: 'تبدأ من', aed: 'درهم',
       services: [
         ['مانيكير صحي', '60', 'ساعة و10 دقائق'],
@@ -535,21 +527,21 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
         ['باديكير جل', '150', 'ساعتان'],
         ['تقوية الأظافر', '190', 'ساعتان ونصف']
       ],
-      sv_end_t: 'تصميم خاص؟', sv_end_p: 'أرسلي لنا الصورة التي تحبينها ونصممها لك', sv_end_b: 'تواصلي معنا',
-      gl_eyebrow: 'من صالوننا مباشرة', gl_title: 'أعمالنا', gl_ig: 'المزيد على إنستغرام',
-      lg_eyebrow: 'الصالون', lg_title: 'هادئ ونظيف ولكِ وحدك',
-      lg_p: 'مساحة مشرقة وهادئة في مويلح، بمواد فاخرة وأدوات معقّمة وجدار ألوان يضم كل درجة تحلمين بها',
-      rv_eyebrow: 'آراء العميلات', rv_title: 'بكلماتهن', rv_score: 'متوسط التقييم من 328 مراجعة على فريشا',
+      sv_end_t: 'رأيتِ تصميماً أعجبك؟', sv_end_p: 'أرسلي لنا الصورة ونجعلها لكِ', sv_end_b: 'أرسلي فكرتك',
+      gl_eyebrow: 'عميلات حقيقيات، تصاميم حقيقية', gl_title: 'من أيدي فريقنا', gl_ig: 'شاهدي المزيد على إنستغرام',
+      lg_eyebrow: 'ادخلي', lg_title: 'ركنكِ الهادئ',
+      lg_p: 'إضاءة ناعمة وموسيقى هادئة وجدار كامل من الألوان ينتظرك لتختاري لونك المفضل القادم',
+      rv_eyebrow: 'آراء العميلات', rv_title: 'كلمات تُسعد يومنا', rv_score: 'متوسط التقييم من 328 مراجعة على فريشا',
       r1: 'أظافري تدوم شهراً كاملاً دون أي تقشّر', r1b: 'مراجعة على Google',
       r2: 'كعروس كنت متوترة جداً، وكان كل شيء مثالياً', r2b: 'مراجعة على Google',
       r3: 'راضية دائماً، المانيكير رائع بكل معنى الكلمة', r3b: 'كريمة · فريشا',
       r4: 'خدمة ممتازة وخبيرات محترفات', r4b: 'سهام · فريشا',
-      vs_eyebrow: 'زورونا', vs_title: 'بانتظارك',
+      vs_eyebrow: 'موقعنا', vs_title: 'حجزنا لكِ مقعداً',
       vs_hours_t: 'المواعيد', vs_hours: 'يومياً، من 11 صباحاً حتى 10 مساءً',
       vs_addr_t: 'العنوان', vs_addr: 'محل رقم 3، تجارية مويلح، الشارقة',
       vs_phone_t: 'الهاتف', vs_more_t: 'معلومات مفيدة', vs_more: 'للسيدات فقط · مواقف متوفرة',
       vs_dir: 'احصلي على الاتجاهات', vs_map: 'افتحي في خرائط Google',
-      fn_l1: 'تصميمك القادم', fn_l2: 'يبدأ من هنا',
+      fn_l1: 'تصميمك المفضل القادم', fn_l2: 'على بُعد رسالة',
       foot: '© 2026 نيلز هاوس بيوتي سنتر',
       wa_msg: 'مرحباً نيلز هاوس، أود حجز موعد'
     }
@@ -599,6 +591,9 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
     const wa = `https://wa.me/${WA}?text=${encodeURIComponent(d.wa_msg)}`;
     document.querySelectorAll('.js-wa').forEach(a => a.href = wa);
     document.querySelectorAll('.js-maps').forEach(a => a.href = MAPS);
+    const mf = document.querySelector('.js-mapframe');
+    const src = `https://maps.google.com/maps?q=${encodeURIComponent('Nails House Beauty Center, Muwaileh Commercial, Sharjah')}&ll=25.3077179,55.4534959&z=16&hl=${l}&output=embed`;
+    if (mf && mf.getAttribute('src') !== src) mf.setAttribute('src', src);
     document.querySelector('.services__track').innerHTML = d.services.map((s, i) => `
       <article class="scard">
         <div class="scard__img"><span class="scard__num">0${i + 1}</span><img src="${SV_IMG[i]}" alt="" class="scard__pic"></div>
@@ -715,8 +710,6 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
       // hero leaves with depth
       gsap.to('.hero__content', { yPercent: -16, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.arch--mini', { yPercent: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.ring svg', { rotate: rtl ? -360 : 360, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
-      gsap.to('.ring svg', { rotate: '+=360', duration: 30, ease: 'none', repeat: -1 });
 
       // parallax inside arches (image is 124% tall, moves 8% each way, never shows an edge)
       gsap.to('.arch--hero .par-img', { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -778,15 +771,12 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
         gsap.from(g.querySelector('img'), { scale: 1.35, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: g, start: 'top 95%' } });
       });
 
-      // lounge: pinned, arches open like doors
-      const wide = window.innerWidth >= 900;
-      const spread = wide ? 118 : 68;
-      const lt = gsap.timeline({ scrollTrigger: { trigger: '.lounge', start: 'top top', end: '+=' + Math.round(window.innerHeight * (wide ? 1.4 : 1.1)), pin: '.lounge__pin', scrub: 1, anticipatePin: 1 } });
-      lt.fromTo('.lounge__main', { scale: 0.55, yPercent: 10 }, { scale: 1, yPercent: 0, ease: 'power2.inOut', duration: 1 }, 0)
-        .fromTo('.lounge__main img', { scale: 1.4 }, { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
-        .fromTo('.lounge__side--a', { xPercent: 0, rotate: 0, opacity: 0 }, { xPercent: -spread, rotate: -6, opacity: 1, ease: 'power3.out', duration: 0.8 }, 0.35)
-        .fromTo('.lounge__side--b', { xPercent: 0, rotate: 0, opacity: 0 }, { xPercent: spread, rotate: 6, opacity: 1, ease: 'power3.out', duration: 0.8 }, 0.35)
-        .fromTo('.lounge__p', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 0.8);
+      // lounge: three arches rise in together, then breathe with the scroll
+      gsap.from('.lounge__row .arch', { yPercent: 30, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.lounge__row', start: 'top 85%' } });
+      gsap.utils.toArray('.lounge__row .arch img').forEach(img => {
+        gsap.fromTo(img, { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom 30%', scrub: true } });
+      });
+      gsap.from('.lounge__p', { opacity: 0, y: 24, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.lounge__p', start: 'top 92%' } });
 
       // reviews
       gsap.from('.rcard', { y: 80, opacity: 0, rotateX: -18, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.reviews__grid', start: 'top 85%' } });
@@ -794,8 +784,8 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
 
       // visit
       gsap.from('.visit__list > div', { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.visit__list', start: 'top 85%' } });
-      gsap.from('.arch--store', { clipPath: 'inset(100% 0 0 0 round 999px 999px 18px 18px)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '.arch--store', start: 'top 85%' } });
-      gsap.from('.store__pin', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.6, scrollTrigger: { trigger: '.arch--store', start: 'top 85%' } });
+      gsap.from('.map', { clipPath: 'inset(12% 12% 12% 12% round 28px)', opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.map', start: 'top 85%' } });
+      gsap.from('.map__open', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.5, scrollTrigger: { trigger: '.map', start: 'top 85%' } });
 
       // final
       gsap.from('.final .btn', { scale: 0.6, opacity: 0, duration: 1.2, ease: 'elastic.out(1,0.6)', scrollTrigger: { trigger: '.final .btn', start: 'top 92%' } });
@@ -811,7 +801,6 @@ html[lang="ar"] .final__title{font-weight:700;letter-spacing:0;line-height:1.3;f
       .from('.hero__sub', { opacity: 0, y: 24, duration: 1.2 }, 0.25)
       .from('.hero__ctas .btn', { opacity: 0, y: 24, duration: 1.1, stagger: 0.08 }, 0.35)
       .from('.arch--mini', { y: 80, opacity: 0, duration: 1.4 }, 0.3)
-      .from('.ring', { scale: 0, rotate: -90, opacity: 0, duration: 1.6 }, 0.4)
       .from('.hero__badge', { opacity: 0, y: 30, scale: 0.94, duration: 1.2 }, 0.5)
       .fromTo('.nav', { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.2)
       .from('.hero__scroll', { opacity: 0, duration: 1 }, 0.7);
